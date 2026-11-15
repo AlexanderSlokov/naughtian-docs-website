@@ -50,6 +50,20 @@ while the link is down, and picks up the next version when it returns. This
 composes with [Helvilette](/helvilette/), which targets the same fleets for the
 same reason.
 
+### Certificates for mTLS
+
+A service mesh needs a leaf certificate and its private key on every workload.
+An intermediate CA or the OpenBao PKI engine issues the leaves, an operator
+seals the current set into one file, and each workload reads its own pair from
+`127.0.0.1:8200` with its Vault client. When a deployment restarts, its pods
+read their keys within the same second. The burst of each worker's rate limit,
+one second of requests by default, absorbs that peak.
+
+Kallisto issues, signs and renews nothing, and it does not read the expiry of a
+certificate. It serves an expired leaf like any other value until the file is
+sealed again. Compare `kallisto_file_version` across machines to see which
+generation each one serves. Root CA private keys stay in an HSM.
+
 ### Removing `.env` files
 
 A sealed file on a bucket, plus a key in the orchestrator's secret store,

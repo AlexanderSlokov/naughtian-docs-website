@@ -111,6 +111,8 @@ source is unreachable stays sealed.
 A token bucket **per worker**. The effective ceiling for the process is
 `requestsPerSecondPerWorker × workers`. Over the limit, requests get
 `429 Too Many Requests` with a `Retry-After` header, rounded up and never zero.
+The kernel keeps each connection on one worker, so a client with one connection
+gets the limit of one worker.
 
 ### `log`
 
@@ -119,6 +121,19 @@ lines buffered between the workers and the writer thread. When the queue is
 full, lines are dropped and counted in `kallisto_access_log_dropped_total`.
 Raising the capacity absorbs longer bursts. Lines are still dropped once the
 queue fills.
+
+### Fixed limits
+
+The following limits have no setting:
+
+- A request to the bucket times out after 15 seconds. The refresh loop runs on
+  its own thread, so a slow bucket does not delay reads.
+- A file can hold any number of secrets. During a refresh the process holds the
+  file twice: the decrypted plaintext for a short time, and the sealed copy of
+  each secret that replaces it.
+- Kallisto does not limit connections, request body size, or requests per
+  token. The port is on loopback, so only processes on the same machine reach
+  it.
 
 ## Secrets from the environment
 
