@@ -7,3 +7,28 @@ replicas:
     target: docs
     exclude:
       - plans/**
+  - name: kallisto
+    repository: https://github.com/AlexanderSlokov/Naughtian-Kallisto.git
+    branch: main
+    source: src/content/docs/kallisto
+    target: docs
+    exclude:
+      - README.md
+      - kallisto.png
+      - examples/.gitkeep
+      - explanation/README.md
+      - explanation/how-to-create-naughtian-kallisto/**
+      - explanation/validations/**
+      - operations/**
+      - references/README.md
+      - references/roadmap.md
+      - references/verification-status.md
+      - references/ADRs/**
+      - references/benchmarks/**
+      - references/experiments/**
+      - references/ideas/**
+      - references/improvement_proposals/**
+      - references/internals/**
+      - references/plans/**
+      - references/project_reverdict/**
+      - references/specs/**
