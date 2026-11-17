@@ -7,6 +7,7 @@ replicas:
     target: docs
     exclude:
       - plans/**
+      - references/ADRs/**
   - name: kallisto
     repository: https://github.com/AlexanderSlokov/Naughtian-Kallisto.git
     branch: main
