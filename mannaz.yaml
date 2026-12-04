@@ -1,18 +1,18 @@
-version: 1
-replicas:
+version: 2
+projects:
   - name: helvilette-mannaz
     repository: https://github.com/AlexanderSlokov/helvilette-mannaz.git
     branch: main
-    source: src/content/docs/helvilette-mannaz
-    target: docs
+    source: docs
+    target: src/content/docs/helvilette-mannaz
     exclude:
       - plans/**
       - references/ADRs/**
   - name: kallisto
     repository: https://github.com/AlexanderSlokov/Naughtian-Kallisto.git
     branch: main
-    source: src/content/docs/kallisto
-    target: docs
+    source: docs
+    target: src/content/docs/kallisto
     exclude:
       - README.md
       - kallisto.png
