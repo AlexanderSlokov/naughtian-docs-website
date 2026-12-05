@@ -1,0 +1,61 @@
+---
+title: Naughtian Aurora
+description: Hệ thống thiết kế UI chính thức cho Naughtian. Aurora kết hợp giao diện Nord Sáng và Tối, hệ khoảng cách Carbon, bộ chữ IBM Plex và phong cách tân thô mộc công nghiệp tiết chế.
+---
+
+import { Badge, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<p>
+	<Badge text="Thử nghiệm" variant="caution" size="medium" />
+	<Badge text="v1: Lapis Lazuli" variant="note" size="medium" />
+	<Badge text="Go + templ + htmx" variant="tip" size="medium" />
+</p>
+
+**Hệ thống Aurora của Naughtian** là hệ thống thiết kế UI chính thức cho mọi giao diện web trong hệ sinh thái Naughtian.
+
+Aurora là tài liệu tham chiếu trung tâm cho mọi tệp `AGENTS.md` trong các kho mã nguồn Naughtian.
+Các AI agent lập trình và người đóng góp đọc các trang này để dùng chung bảng màu, hệ khoảng cách, kiểu chữ, thành phần UI, quy tắc tương phản và câu chữ giao diện.
+Toàn bộ tài liệu và câu chữ giao diện của Aurora tuân thủ tiêu chuẩn [ASD-STE100](https://en.wikipedia.org/wiki/ASD-STE100).
+
+## Bản sắc thiết kế
+
+Aurora kết hợp bốn nền tảng thành một ngôn ngữ giao diện **Thiết bị tĩnh (Static Instrument)**:
+
+- **Giao diện Nord Sáng và Tối:** Snow Storm (`#ECEFF4`) giúp đọc ban ngày dịu mắt, còn Polar Night (`#2E3440`) với viền xanh thép Lapis (`#81A1C1`) tối ưu cho ca trực ban đêm.
+- **Kỷ luật khoảng cách Carbon:** thang đo `4px` / `8px` chặt chẽ, lưới hiển thị nhất quán và phân cấp bảng dữ liệu rõ ràng.
+- **Tân thô mộc công nghiệp tiết chế:** góc vuông sắc nét, viền ngoài `2px` và bóng cứng `4px` cho khối chính, kết hợp đường kẻ bảng `1px` cho danh sách dài.
+- **Bộ chữ IBM Plex tự lưu trữ:** `IBM Plex Sans` cho văn bản nội dung và `IBM Plex Mono` với `tabular-nums` cho tiêu đề, nhãn, huy hiệu và số liệu. Không dùng CDN ngoài.
+
+## Phiên bản 1: Lapis Lazuli
+
+**Lapis Lazuli** là bản phát hành thử nghiệm đầu tiên của Aurora. Phiên bản này phục vụ các dịch vụ Go dùng `templ` và `htmx` lưu cục bộ.
+
+<CardGrid>
+	<LinkCard
+		title="Lapis Lazuli: Tài liệu tham chiếu Web UI"
+		description="Đầy đủ token (Sáng + Tối), quy tắc WCAG 2.2 AA, thang chữ IBM Plex, khoảng cách Carbon, thành phần, CSS chuẩn và danh sách kiểm tra cho agent."
+		href="/vi/aurora/references/lapis-lazuli/"
+	/>
+	<LinkCard
+		title="Áp dụng Lapis Lazuli trong dịch vụ Go"
+		description="Hướng dẫn từng bước nhúng font IBM Plex, style.css, layout templ, biểu mẫu POST/303 và htmx lưu cục bộ."
+		href="/vi/aurora/how-to/adopt-lapis-lazuli/"
+	/>
+	<LinkCard
+		title="Triết lý thiết kế của Lapis Lazuli"
+		description="Lý do Aurora chọn công thái học Thiết bị tĩnh, tân thô mộc tiết chế, viền tối màu Lapis và bộ chữ IBM Plex tự lưu trữ."
+		href="/vi/aurora/explanation/design-philosophy/"
+	/>
+</CardGrid>
+
+## Trỏ `AGENTS.md` về Aurora
+
+Đặt liên kết sau trong tệp `AGENTS.md` của từng dự án Naughtian để mọi agent tuân thủ cùng một quy ước UI:
+
+```markdown
+## Web UI
+
+Follow Naughtian's Aurora System (Edition 1: Lapis Lazuli):
+- Reference: https://<docs-domain>/aurora/references/lapis-lazuli/
+- Adoption guide: https://<docs-domain>/aurora/how-to/adopt-lapis-lazuli/
+```
