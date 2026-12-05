@@ -1,6 +1,6 @@
 ---
 title: Naughtian Aurora
-description: The official UI design system for the Naughtian ecosystem, combining the Nord palette and Carbon-inspired structure with industrial neo-brutalism and e-ink clarity.
+description: The official UI design system for Naughtian. It combines the Nord palette and Carbon structure with industrial neo-brutalism and an e-ink look.
 ---
 
 import { Badge, LinkCard } from '@astrojs/starlight/components';
@@ -11,31 +11,32 @@ import { Badge, LinkCard } from '@astrojs/starlight/components';
 	<Badge text="Design System" variant="tip" size="medium" />
 </p>
 
-**Naughtian's Aurora System** is the signature UI design system for web interfaces across the Naughtian ecosystem.
+**Naughtian's Aurora System** is the official UI design system for web interfaces across the Naughtian ecosystem.
 
-Aurora serves as the canonical web reference for every `AGENTS.md` file in Naughtian repositories. When an AI coding agent or a contributor builds a frontend for a Naughtian tool, it reads this documentation to apply consistent tokens, layout rules, components, accessibility standards, and UI copy.
+Aurora is the central web reference for every `AGENTS.md` file in Naughtian repositories. AI agents and contributors read these pages to apply the same tokens, layout rules, components, contrast rules, and UI text. All Aurora documentation follows the [ASD-STE100](https://en.wikipedia.org/wiki/ASD-STE100) standard.
 
 ## Design identity
 
-Aurora fuses three influences into one operational interface language:
+Aurora combines three ideas into one interface system:
 
-- **Nord color palette (light theme):** calm, low-fatigue polar tones built for long operator sessions.
-- **Modernized Carbon structure:** disciplined information hierarchy, tabular clarity, and predictable enterprise component grammar.
-- **Industrial neo-brutalism with e-ink cleanliness:** sharp 2px borders, hard offset shadows, high-contrast typography, and zero decorative noise.
+- **Nord color palette (light theme):** calm polar colors for long work sessions.
+- **Modernized Carbon structure:** clear information hierarchy, clean tables, and predictable components.
+- **Industrial neo-brutalism with an e-ink look:** sharp 2px borders, hard offset shadows, high-contrast text, and no decoration.
 
 ## Current release: Lapis Lazuli
 
-The first experimental edition of Aurora carries the identifier **Lapis Lazuli**. It establishes the baseline tokens, WCAG 2.2 Level AA contrast rules, component vocabulary, ASD-STE100 copywriting rules, and the Go + `templ` + `htmx` reference implementation conventions.
+The first experimental release of Aurora is **Lapis Lazuli**.
+It defines the base tokens, WCAG 2.2 Level AA contrast rules, component classes, ASD-STE100 text rules, and the Go, `templ`, and `htmx` reference stack.
 
 <LinkCard
 	title="Lapis Lazuli - Web UI Reference"
-	description="Baseline tokens, contrast rules, shape and typography, component classes, UI text conventions, and Go/templ/htmx rules."
+	description="Base tokens, contrast rules, shape and typography, component classes, UI text rules, and Go/templ/htmx conventions."
 	href="/aurora/references/lapis-lazuli/"
 />
 
 ## How to reference Aurora in `AGENTS.md`
 
-Point project-level `AGENTS.md` files to this section so every agent follows the same UI contract:
+Link each project's `AGENTS.md` file to this section so every agent follows the same UI rules:
 
 ```markdown
 ## Web UI
@@ -46,8 +47,8 @@ https://<docs-domain>/aurora/references/lapis-lazuli/
 
 ## Planned documentation
 
-As Aurora evolves from **Lapis Lazuli** into a full ecosystem standard, additional pages will slot into the standard Diátaxis layout:
+As Aurora grows past **Lapis Lazuli**, new pages will use the standard Diátaxis layout:
 
-- **Reference:** expanded token sets, layout grid specifications, accessibility checklists, and component states.
-- **How-to guides:** adopting Aurora in new services, writing compliant `templ` views, and updating vendored assets.
-- **Explanation:** design rationale behind the Nord + Carbon + neo-brutalist synthesis and architectural decision records.
+- **Reference:** full token sets, layout grids, accessibility checklists, and component states.
+- **How-to guides:** steps to adopt Aurora in new services, write `templ` views, and update vendored assets.
+- **Explanation:** design reasons behind the Nord, Carbon, and neo-brutalist system, plus architectural decision records.

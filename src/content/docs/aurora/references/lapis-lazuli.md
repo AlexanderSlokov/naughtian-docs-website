@@ -1,13 +1,14 @@
 ---
 title: "Lapis Lazuli: Web UI Reference"
-description: Baseline design tokens, WCAG 2.2 AA contrast rules, shape and typography, components, UI copy rules, and Go/templ/htmx conventions for Naughtian's Aurora System v1.
+description: Base design tokens, WCAG 2.2 AA contrast rules, shape and type, components, UI text rules, and Go/templ/htmx rules for Naughtian's Aurora System v1.
 sidebar:
   label: Lapis Lazuli (v1)
   order: 1
 ---
 
-This page is the baseline reference for **Naughtian's Aurora System - Edition 1: Lapis Lazuli**.
-It originates from `ADR-0007` (`docs/explanation/adr/0007-web-ui.md` in the reference implementation repository) and defines the rules that contributors and AI agents follow when building Naughtian web UIs.
+This page is the base reference for **Naughtian's Aurora System - Edition 1: Lapis Lazuli**.
+`ADR-0007` (`docs/explanation/adr/0007-web-ui.md` in the reference repository) is the source of these rules.
+Contributors and AI agents follow this page when they build Naughtian web UIs.
 
 In the reference implementation, `internal/web/static/style.css` holds the tokens and the components.
 Use them. Do not add a new color, font, or component style for one page.
@@ -16,7 +17,7 @@ Use them. Do not add a new color, font, or component style for one page.
 
 - The style is industrial and neo-brutalism, with the clean look of e-ink.
 - The UI is a tool for daily work. Show data first. Do not add decoration.
-- The visual language pairs the Nord light palette with a modernized, Carbon-inspired structural discipline.
+- The design combines the Nord light palette with a clear, Carbon-inspired layout structure.
 - The mood reference is the interface of the game *Arknights: Endfield*.
   Do not copy its logos, fonts, icons, or images.
 

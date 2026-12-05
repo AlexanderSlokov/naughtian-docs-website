@@ -10,11 +10,9 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 ## Writing guides
 
-1. Don't use sentence structure like "not A, but B". Instead, just tell B as normal.
+1. Write all new `.md` and `.mdx` files and user-facing messages in the [ASD-STE100](https://en.wikipedia.org/wiki/ASD-STE100) standard.
 
-Ex: "Not a car, but a truck." -> "It is a truck."
-
-2. Don't use "—" character. Use "-" character instead.
+2. When you translate documentation into another language, apply the same ASD-STE100 principles to that language.
 
 ## Documentation of Astro
 
