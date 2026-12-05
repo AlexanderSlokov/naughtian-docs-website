@@ -32,13 +32,13 @@ Mặc định tuân theo `prefers-color-scheme`, đồng thời hỗ trợ ép c
 | `--surface` | `#E5E9F0` (`nord5`) | `#3B4252` (`nord1`) | Ô thống kê, khối mã, nền dòng khi hover, ô nhập |
 | `--surface-2` | `#D8DEE9` (`nord4`) | `#434C5E` (`nord2`) | Đường kẻ bảng (`1px`), nền nút khi hover |
 | `--bar-bg` | `#2E3440` (`nord0`) | `#242933` (Polar Deep) | Nền thanh tiêu đề đầu trang `.bar` |
-| `--bar-text` | `#ECEFF4` (`nord6`) | `#ECEFF4` (`nord6`) | Chữ bên trong thanh tiêu đề `.bar` |
-| `--line` | `#2E3440` (`nord0`) | `#81A1C1` (`nord9`) | Viền ngoài `2px` của panel, nút, ô nhập, thông báo |
+| `--bar-text` | `#ECEFF4` (`nord6`) | `#D8DEE9` (`nord4`) | Chữ bên trong thanh tiêu đề `.bar` |
+| `--line` | `#2E3440` (`nord0`) | `#7592B0` (Lapis dịu) | Viền ngoài `2px` của panel, nút, ô nhập, thông báo |
 | `--shadow-color` | `#2E3440` (`nord0`) | `#1E222A` (Polar Void) | Bóng đổ cứng (`4px 4px 0`) |
-| `--text` | `#2E3440` (`nord0`) | `#ECEFF4` (`nord6`) | Chữ nội dung chính |
-| `--text-muted` | `#4C566A` (`nord3`) | `#B8C2D1` (Nord Slate) | Chữ phụ, nhãn, gợi ý, siêu dữ liệu |
+| `--text` | `#2E3440` (`nord0`) | `#D8DEE9` (`nord4`) | Chữ nội dung chính |
+| `--text-muted` | `#4C566A` (`nord3`) | `#A4B0C2` (Nord Slate) | Chữ phụ, nhãn, gợi ý, siêu dữ liệu |
 | `--text-on-accent` | `#242933` (Polar Deep) | `#242933` (Polar Deep) | Chữ trên nút `.primary` và huy hiệu `.badge-*` |
-| `--accent` | `#EBCB8B` (`nord13`) | `#EBCB8B` (`nord13`) | Nút chính, sọc `6px` dưới header, viền focus, thanh đo |
+| `--accent` | `#EBCB8B` (`nord13`) | `#DFBF80` (Vàng dịu) | Nút chính, sọc `6px` dưới header, viền focus, thanh đo |
 | `--info` | `#88C0D0` (`nord8`) | `#88C0D0` (`nord8`) | Nền fill: đang hoạt động, thông tin, ghi đè, ghim |
 | `--ok` | `#A3BE8C` (`nord14`) | `#A3BE8C` (`nord14`) | Nền fill: khỏe mạnh, hiển thị, cho phép, đã cache |
 | `--warn` | `#D08770` (`nord12`) | `#D08770` (`nord12`) | Nền fill: cảnh báo, suy giảm, chờ xử lý, cooldown, đánh dấu GC |
@@ -51,7 +51,7 @@ Mặc định tuân theo `prefers-color-scheme`, đồng thời hỗ trợ ép c
 - Không viết chữ nội dung bằng `--accent`, `--info`, `--ok`, `--warn`, `--danger` hoặc `--violet` trên nền `--bg` hay `--surface`.
 - Đặt chữ bên trong nút chính hoặc huy hiệu trạng thái bằng `--text-on-accent` (`#242933`). Mức này bảo đảm độ tương phản tối thiểu `5.1:1` trên cả năm màu nền (`--accent`, `--info`, `--ok`, `--warn`, `--violet`).
 - Chỉ dùng `--danger` (`#BF616A`) cho viền, vạch đánh dấu đầu dòng và thanh viền thông báo. Viết chữ báo lỗi bằng `--text`.
-- Ở chế độ Tối, `--line` (`#81A1C1`) đạt độ tương phản `4.64:1` trên `--bg` và `3.74:1` trên `--surface`, đáp ứng chuẩn WCAG 1.4.11 (`>= 3:1`) cho ranh giới thành phần UI.
+- Ở chế độ Tối, `--line` (`#7592B0`) đạt độ tương phản `3.86:1` trên `--bg` và `3.11:1` trên `--surface`, đáp ứng chuẩn WCAG 1.4.11 (`>= 3:1`) cho ranh giới thành phần UI mà không gây chói ban đêm.
 
 ## Kiểu chữ (IBM Plex)
 
@@ -94,6 +94,7 @@ Aurora kế thừa thang khoảng cách `4px` / `8px` chặt chẽ của IBM Car
 Lưới và điểm ngắt màn hình:
 
 - **Khung chứa chính:** `max-width: 1280px`, căn giữa, lề ngang `16px` trên màn hình hẹp và `24px` trên màn hình `>= 768px`.
+- **Khung điều hướng 3 cột:** tách thanh sidebar chính bằng viền `2px solid var(--line)`. Tách cột mục lục phụ (`On this page`) bằng đường kẻ mảnh `1px solid var(--surface-2)` và đánh dấu mục đang đọc bằng vạch trái `3px solid var(--accent)`.
 - **Lưới thống kê (`.stats`):** CSS Grid với `grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))` và `gap: var(--space-4)`.
 - **Điểm ngắt:** `640px` (di động nhỏ), `768px` (máy tính bảng), `1024px` (màn hình vận hành).
 - **Bảng rộng:** bọc mọi thẻ `<table>` trong `.table-wrap` (`overflow-x: auto`) để bảng nhiều cột cuộn ngang gọn gàng mà không làm vỡ khung trang.
@@ -113,10 +114,11 @@ Lưới và điểm ngắt màn hình:
 | Lớp / Thẻ | Công dụng |
 |---|---|
 | `.bar` | Thanh đầu trang: nền `--bar-bg`, chữ `--bar-text`, sọc đáy `6px` màu `--accent`. |
-| `.panel` đi kèm `@section` | Một khối nội dung độc lập. Viền ngoài `2px` và bóng `--shadow`. Tiêu đề bắt đầu bằng mã số monospace như `01`. |
+| `.panel` đi kèm `@section` | Một khối nội dung độc lập. Viền ngoài `2px` và bóng `--shadow`. Tiêu đề bắt đầu bằng thẻ mã số monospace đóng khung (`01`, `02`, `03`). |
+| Tiêu đề mục `h2` | Mọi tiêu đề mục lớn tự động gắn mã chỉ mục hai chữ số (`01`, `02`, ...) dùng nền `--surface` và viền `1px solid var(--line)`. |
 | `.stats`, `.stat` | Ô chỉ số tóm tắt gồm `.label`, `.value`, `.hint` và thanh đo `.meter` tùy chọn. |
 | `.table-wrap`, `table` | Bảng dữ liệu có đường kẻ dòng `1px` màu `--surface-2`. Dùng `.status-*` trên `<tr>` để đặt vạch màu `4px` ở cạnh trái. |
-| `.badge`, `.badge-*` | Nhãn trạng thái nội tuyến (`info`, `ok`, `warn`, `danger`, `violet`). Dùng `@statusBadge` cho trạng thái nghiệp vụ. |
+| `.badge`, `.badge-*` | Nhãn trạng thái nội tuyến cách nhau `8px` (`--space-2`). Ánh xạ màu thống nhất: `--info` (thử nghiệm, thông tin), `--ok` (ổn định, khỏe mạnh), `--warn` (alpha, suy giảm), `--violet` (prototype, lưu trữ), `--danger` chỉ viền (chặn, lỗi). |
 | `.alert`, `.alert-danger`, `.alert-accent` | Biểu ngữ hệ thống. Dùng `.alert-danger` cho lỗi (vạch trái `4px` màu `--danger`). Dùng `.alert-accent` cho bí mật hiện một lần như robot token. |
 | `button`, `button.primary` | Nút hành động. Dùng tối đa một nút `.primary` trong mỗi biểu mẫu. |
 | `button.small` | Nút hành động gọn đặt bên trong ô bảng. |
@@ -186,11 +188,12 @@ Sao chép nguyên khối `:root` sau vào `internal/web/static/style.css` và gi
     --surface: #3B4252;
     --surface-2: #434C5E;
     --bar-bg: #242933;
-    --bar-text: #ECEFF4;
-    --line: #81A1C1;
+    --bar-text: #D8DEE9;
+    --line: #7592B0;
     --shadow-color: #1E222A;
-    --text: #ECEFF4;
-    --text-muted: #B8C2D1;
+    --text: #D8DEE9;
+    --text-muted: #A4B0C2;
+    --accent: #DFBF80;
   }
 }
 
@@ -199,11 +202,12 @@ Sao chép nguyên khối `:root` sau vào `internal/web/static/style.css` và gi
   --surface: #3B4252;
   --surface-2: #434C5E;
   --bar-bg: #242933;
-  --bar-text: #ECEFF4;
-  --line: #81A1C1;
+  --bar-text: #D8DEE9;
+  --line: #7592B0;
   --shadow-color: #1E222A;
-  --text: #ECEFF4;
-  --text-muted: #B8C2D1;
+  --text: #D8DEE9;
+  --text-muted: #A4B0C2;
+  --accent: #DFBF80;
 }
 ```
 

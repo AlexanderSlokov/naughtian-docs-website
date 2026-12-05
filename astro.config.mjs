@@ -18,7 +18,7 @@ import rehypeMathjax from 'rehype-mathjax';
  * @param {string} options.dir     Content directory under src/content/docs/
  * @param {string} [options.status] Optional badge text, e.g. 'Alpha'
  */
-function project({ label, dir, status }) {
+function project({ label, dir, status, statusVariant = 'caution' }) {
 	/** @type {import('@astrojs/starlight/types').SidebarItem[]} */
 	const sections = [{ label: 'Overview', link: `/${dir}/` }];
 
@@ -42,7 +42,7 @@ function project({ label, dir, status }) {
 	return {
 		label,
 		collapsed: true,
-		...(status ? { badge: { text: status, variant: 'caution' } } : {}),
+		...(status ? { badge: { text: status, variant: statusVariant } } : {}),
 		items: sections,
 	};
 }
@@ -88,7 +88,15 @@ export default defineConfig({
 					lang: 'vi'
 				}
 			},
-			customCss: ['./src/styles/custom.css'],
+			customCss: [
+				'@fontsource/ibm-plex-sans/400.css',
+				'@fontsource/ibm-plex-sans/600.css',
+				'@fontsource/ibm-plex-sans/700.css',
+				'@fontsource/ibm-plex-mono/400.css',
+				'@fontsource/ibm-plex-mono/600.css',
+				'@fontsource/ibm-plex-mono/700.css',
+				'./src/styles/custom.css',
+			],
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/AlexanderSlokov' },
 			],
@@ -107,11 +115,11 @@ export default defineConfig({
 						{ label: 'Roadmap', link: '/ecosystem/roadmap/' },
 					],
 				},
-				project({ label: 'Kuberina', dir: 'kuberina', status: 'Alpha' }),
-				project({ label: 'Helvilette', dir: 'helvilette', status: 'Alpha' }),
-				project({ label: 'Kallisto', dir: 'kallisto', status: 'Prototype' }),
-				project({ label: 'Helvilette Mannaz', dir: 'helvilette-mannaz', status: 'Alpha' }),
-				project({ label: 'Aurora', dir: 'aurora', status: 'Experimental' }),
+				project({ label: 'Kuberina', dir: 'kuberina', status: 'Alpha', statusVariant: 'caution' }),
+				project({ label: 'Helvilette', dir: 'helvilette', status: 'Alpha', statusVariant: 'caution' }),
+				project({ label: 'Kallisto', dir: 'kallisto', status: 'Prototype', statusVariant: 'default' }),
+				project({ label: 'Helvilette Mannaz', dir: 'helvilette-mannaz', status: 'Alpha', statusVariant: 'caution' }),
+				project({ label: 'Aurora', dir: 'aurora', status: 'Experimental', statusVariant: 'note' }),
 				// Kalena, Kaeliir and Ginnungagap slot in here as they land.
 				{
 					label: 'Research',

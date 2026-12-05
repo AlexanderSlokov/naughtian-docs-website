@@ -32,13 +32,13 @@ Honor `prefers-color-scheme` by default, and allow an explicit `data-theme="ligh
 | `--surface` | `#E5E9F0` (`nord5`) | `#3B4252` (`nord1`) | Stat tiles, code blocks, row hover, inputs |
 | `--surface-2` | `#D8DEE9` (`nord4`) | `#434C5E` (`nord2`) | Subtle table dividers (`1px`), button hover |
 | `--bar-bg` | `#2E3440` (`nord0`) | `#242933` (Polar Deep) | Top header bar `.bar` background |
-| `--bar-text` | `#ECEFF4` (`nord6`) | `#ECEFF4` (`nord6`) | Text inside the top header bar |
-| `--line` | `#2E3440` (`nord0`) | `#81A1C1` (`nord9`) | `2px` outer borders on panels, buttons, inputs, alerts |
+| `--bar-text` | `#ECEFF4` (`nord6`) | `#D8DEE9` (`nord4`) | Text inside the top header bar |
+| `--line` | `#2E3440` (`nord0`) | `#7592B0` (Muted Lapis) | `2px` outer borders on panels, buttons, inputs, alerts |
 | `--shadow-color` | `#2E3440` (`nord0`) | `#1E222A` (Polar Void) | Hard offset shadow (`4px 4px 0`) |
-| `--text` | `#2E3440` (`nord0`) | `#ECEFF4` (`nord6`) | Primary body text |
-| `--text-muted` | `#4C566A` (`nord3`) | `#B8C2D1` (Nord Slate) | Secondary text, labels, hints, metadata |
+| `--text` | `#2E3440` (`nord0`) | `#D8DEE9` (`nord4`) | Primary body text |
+| `--text-muted` | `#4C566A` (`nord3`) | `#A4B0C2` (Nord Slate) | Secondary text, labels, hints, metadata |
 | `--text-on-accent` | `#242933` (Polar Deep) | `#242933` (Polar Deep) | Text on `.primary` buttons and filled `.badge-*` |
-| `--accent` | `#EBCB8B` (`nord13`) | `#EBCB8B` (`nord13`) | Primary actions, header `6px` stripe, focus outline, meters |
+| `--accent` | `#EBCB8B` (`nord13`) | `#DFBF80` (Muted Gold) | Primary actions, header `6px` stripe, focus outline, meters |
 | `--info` | `#88C0D0` (`nord8`) | `#88C0D0` (`nord8`) | Fill: active, informational, override, pinned |
 | `--ok` | `#A3BE8C` (`nord14`) | `#A3BE8C` (`nord14`) | Fill: healthy, visible, allowed, cached |
 | `--warn` | `#D08770` (`nord12`) | `#D08770` (`nord12`) | Fill: warning, degraded, pending, cooldown, GC marked |
@@ -51,7 +51,7 @@ Honor `prefers-color-scheme` by default, and allow an explicit `data-theme="ligh
 - Do not write body text in `--accent`, `--info`, `--ok`, `--warn`, `--danger`, or `--violet` on `--bg` or `--surface`.
 - Write text inside filled accent or status badges in `--text-on-accent` (`#242933`). This guarantees at least `5.1:1` contrast across all five fill colors (`--accent`, `--info`, `--ok`, `--warn`, `--violet`).
 - Use `--danger` (`#BF616A`) only for borders, left row markers, and alert edge bars. Write error text in `--text`.
-- In Dark mode, `--line` (`#81A1C1`) keeps `4.64:1` contrast on `--bg` and `3.74:1` on `--surface`, meeting WCAG 1.4.11 (`>= 3:1`) for UI boundaries.
+- In Dark mode, `--line` (`#7592B0`) keeps `3.86:1` contrast on `--bg` and `3.11:1` on `--surface`, meeting WCAG 1.4.11 (`>= 3:1`) for UI boundaries without night glare.
 
 ## Typography (IBM Plex)
 
@@ -94,6 +94,7 @@ Aurora borrows IBM Carbon's strict `4px` / `8px` spacing scale so every Naughtia
 Grid and breakpoints:
 
 - **Container:** `max-width: 1280px`, centered, horizontal page gutter `16px` on narrow screens and `24px` on screens `>= 768px`.
+- **Navigation framing:** separate the primary sidebar with a `2px solid var(--line)` border. Separate a secondary table of contents (`On this page`) with a `1px solid var(--surface-2)` divider and mark the active item with a `3px solid var(--accent)` left rail.
 - **Stat grid (`.stats`):** CSS Grid with `grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))` and `gap: var(--space-4)`.
 - **Breakpoints:** `640px` (compact mobile), `768px` (tablet), `1024px` (operator desktop).
 - **Wide tables:** wrap every `<table>` in `.table-wrap` (`overflow-x: auto`) so wide operational tables scroll cleanly without breaking the page width.
@@ -113,10 +114,11 @@ Grid and breakpoints:
 | Class / Element | Use |
 |---|---|
 | `.bar` | Top header bar: `--bar-bg` background, `--bar-text` text, `6px` `--accent` stripe at the bottom. |
-| `.panel` with `@section` | One logical content block. Outer `2px` border and `--shadow`. Title starts with a numbered mono code tag such as `01`. |
+| `.panel` with `@section` | One logical content block. Outer `2px` border and `--shadow`. Title starts with a boxed mono section code tag (`01`, `02`, `03`). |
+| `h2` section headings | Major page headings carry an automatic leading-zero mono code tag (`01`, `02`, ...) styled with `--surface` fill and a `1px solid var(--line)` border. |
 | `.stats`, `.stat` | Summary metric tiles with `.label`, `.value`, `.hint`, and an optional `.meter` bar. |
 | `.table-wrap`, `table` | Data lists with `1px` `--surface-2` row lines. Use `.status-*` on `<tr>` for a `4px` colored marker on the left edge. |
-| `.badge`, `.badge-*` | Inline status labels (`info`, `ok`, `warn`, `danger`, `violet`). Use `@statusBadge` for domain statuses. |
+| `.badge`, `.badge-*` | Inline status labels with `8px` (`--space-2`) spacing between adjacent badges. Map maturity and status consistently: `--info` (experimental, info), `--ok` (stable, healthy), `--warn` (alpha, degraded), `--violet` (prototype, archived), `--danger` border only (blocked, error). |
 | `.alert`, `.alert-danger`, `.alert-accent` | System banners. Use `.alert-danger` for errors (`4px` `--danger` left bar). Use `.alert-accent` for one-time secrets such as a robot token. |
 | `button`, `button.primary` | Actions. Use at most one `.primary` button in each form. |
 | `button.small` | Compact row actions inside a table cell. |
@@ -186,11 +188,12 @@ Copy this `:root` block into `internal/web/static/style.css` without renaming va
     --surface: #3B4252;
     --surface-2: #434C5E;
     --bar-bg: #242933;
-    --bar-text: #ECEFF4;
-    --line: #81A1C1;
+    --bar-text: #D8DEE9;
+    --line: #7592B0;
     --shadow-color: #1E222A;
-    --text: #ECEFF4;
-    --text-muted: #B8C2D1;
+    --text: #D8DEE9;
+    --text-muted: #A4B0C2;
+    --accent: #DFBF80;
   }
 }
 
@@ -199,11 +202,12 @@ Copy this `:root` block into `internal/web/static/style.css` without renaming va
   --surface: #3B4252;
   --surface-2: #434C5E;
   --bar-bg: #242933;
-  --bar-text: #ECEFF4;
-  --line: #81A1C1;
+  --bar-text: #D8DEE9;
+  --line: #7592B0;
   --shadow-color: #1E222A;
-  --text: #ECEFF4;
-  --text-muted: #B8C2D1;
+  --text: #D8DEE9;
+  --text-muted: #A4B0C2;
+  --accent: #DFBF80;
 }
 ```
 
