@@ -111,6 +111,7 @@ export default defineConfig({
 				project({ label: 'Helvilette', dir: 'helvilette', status: 'Alpha' }),
 				project({ label: 'Kallisto', dir: 'kallisto', status: 'Prototype' }),
 				project({ label: 'Helvilette Mannaz', dir: 'helvilette-mannaz', status: 'Alpha' }),
+				project({ label: 'Aurora', dir: 'aurora', status: 'Experimental' }),
 				// Kalena, Kaeliir and Ginnungagap slot in here as they land.
 				{
 					label: 'Research',

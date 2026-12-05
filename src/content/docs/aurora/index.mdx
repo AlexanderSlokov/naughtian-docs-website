@@ -1,0 +1,53 @@
+---
+title: Naughtian Aurora
+description: The official UI design system for the Naughtian ecosystem, combining the Nord palette and Carbon-inspired structure with industrial neo-brutalism and e-ink clarity.
+---
+
+import { Badge, LinkCard } from '@astrojs/starlight/components';
+
+<p>
+	<Badge text="Experimental" variant="caution" size="medium" />
+	<Badge text="v1: Lapis Lazuli" variant="note" size="medium" />
+	<Badge text="Design System" variant="tip" size="medium" />
+</p>
+
+**Naughtian's Aurora System** is the signature UI design system for web interfaces across the Naughtian ecosystem.
+
+Aurora serves as the canonical web reference for every `AGENTS.md` file in Naughtian repositories. When an AI coding agent or a contributor builds a frontend for a Naughtian tool, it reads this documentation to apply consistent tokens, layout rules, components, accessibility standards, and UI copy.
+
+## Design identity
+
+Aurora fuses three influences into one operational interface language:
+
+- **Nord color palette (light theme):** calm, low-fatigue polar tones built for long operator sessions.
+- **Modernized Carbon structure:** disciplined information hierarchy, tabular clarity, and predictable enterprise component grammar.
+- **Industrial neo-brutalism with e-ink cleanliness:** sharp 2px borders, hard offset shadows, high-contrast typography, and zero decorative noise.
+
+## Current release: Lapis Lazuli
+
+The first experimental edition of Aurora carries the identifier **Lapis Lazuli**. It establishes the baseline tokens, WCAG 2.2 Level AA contrast rules, component vocabulary, ASD-STE100 copywriting rules, and the Go + `templ` + `htmx` reference implementation conventions.
+
+<LinkCard
+	title="Lapis Lazuli - Web UI Reference"
+	description="Baseline tokens, contrast rules, shape and typography, component classes, UI text conventions, and Go/templ/htmx rules."
+	href="/aurora/references/lapis-lazuli/"
+/>
+
+## How to reference Aurora in `AGENTS.md`
+
+Point project-level `AGENTS.md` files to this section so every agent follows the same UI contract:
+
+```markdown
+## Web UI
+
+Follow Naughtian's Aurora System (Lapis Lazuli):
+https://<docs-domain>/aurora/references/lapis-lazuli/
+```
+
+## Planned documentation
+
+As Aurora evolves from **Lapis Lazuli** into a full ecosystem standard, additional pages will slot into the standard Diátaxis layout:
+
+- **Reference:** expanded token sets, layout grid specifications, accessibility checklists, and component states.
+- **How-to guides:** adopting Aurora in new services, writing compliant `templ` views, and updating vendored assets.
+- **Explanation:** design rationale behind the Nord + Carbon + neo-brutalist synthesis and architectural decision records.
