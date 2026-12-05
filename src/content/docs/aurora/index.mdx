@@ -1,54 +1,61 @@
 ---
 title: Naughtian Aurora
-description: The official UI design system for Naughtian. It combines the Nord palette and Carbon structure with industrial neo-brutalism and an e-ink look.
+description: The official UI design system for Naughtian. It combines Nord Light and Dark themes, Carbon spacing, IBM Plex typography, and restrained industrial neo-brutalism.
 ---
 
-import { Badge, LinkCard } from '@astrojs/starlight/components';
+import { Badge, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 <p>
 	<Badge text="Experimental" variant="caution" size="medium" />
 	<Badge text="v1: Lapis Lazuli" variant="note" size="medium" />
-	<Badge text="Design System" variant="tip" size="medium" />
+	<Badge text="Go + templ + htmx" variant="tip" size="medium" />
 </p>
 
 **Naughtian's Aurora System** is the official UI design system for web interfaces across the Naughtian ecosystem.
 
-Aurora is the central web reference for every `AGENTS.md` file in Naughtian repositories. AI agents and contributors read these pages to apply the same tokens, layout rules, components, contrast rules, and UI text. All Aurora documentation follows the [ASD-STE100](https://en.wikipedia.org/wiki/ASD-STE100) standard.
+Aurora is the central web reference for every `AGENTS.md` file in Naughtian repositories.
+AI coding agents and contributors read these pages to apply the same color tokens, spacing scale, typography, components, accessibility rules, and UI text.
+All Aurora documentation and UI copy follow the [ASD-STE100](https://en.wikipedia.org/wiki/ASD-STE100) standard.
 
 ## Design identity
 
-Aurora combines three ideas into one interface system:
+Aurora combines four foundations into one **Static Instrument** interface language:
 
-- **Nord color palette (light theme):** calm polar colors for long work sessions.
-- **Modernized Carbon structure:** clear information hierarchy, clean tables, and predictable components.
-- **Industrial neo-brutalism with an e-ink look:** sharp 2px borders, hard offset shadows, high-contrast text, and no decoration.
+- **Nord Light and Dark themes:** Snow Storm (`#ECEFF4`) for low-glare daylight reading and Polar Night (`#2E3440`) with Lapis steel-blue borders (`#81A1C1`) for night shifts.
+- **Carbon spacing discipline:** strict `4px` / `8px` spacing scale, predictable grids, and clear tabular hierarchy.
+- **Restrained industrial neo-brutalism:** square corners, `2px` outer borders, and hard `4px` offset shadows on major containers, paired with `1px` table dividers for long operational lists.
+- **Self-hosted IBM Plex typography:** `IBM Plex Sans` for body text and `IBM Plex Mono` with `tabular-nums` for headings, labels, badges, and metrics. Zero CDN dependencies.
 
-## Current release: Lapis Lazuli
+## Edition 1: Lapis Lazuli
 
-The first experimental release of Aurora is **Lapis Lazuli**.
-It defines the base tokens, WCAG 2.2 Level AA contrast rules, component classes, ASD-STE100 text rules, and the Go, `templ`, and `htmx` reference stack.
+**Lapis Lazuli** is the first experimental release of Aurora. It targets Go services built with `templ` and vendored `htmx`.
 
-<LinkCard
-	title="Lapis Lazuli - Web UI Reference"
-	description="Base tokens, contrast rules, shape and typography, component classes, UI text rules, and Go/templ/htmx conventions."
-	href="/aurora/references/lapis-lazuli/"
-/>
+<CardGrid>
+	<LinkCard
+		title="Lapis Lazuli: Web UI Reference"
+		description="Complete tokens (Light + Dark), WCAG 2.2 AA rules, IBM Plex type scale, Carbon spacing, components, canonical CSS, and agent checklist."
+		href="/aurora/references/lapis-lazuli/"
+	/>
+	<LinkCard
+		title="Adopt Lapis Lazuli in a Go service"
+		description="Step-by-step setup for embedded IBM Plex fonts, style.css, templ layouts, POST/303 forms, and vendored htmx."
+		href="/aurora/how-to/adopt-lapis-lazuli/"
+	/>
+	<LinkCard
+		title="Design philosophy behind Lapis Lazuli"
+		description="Why Aurora uses Static Instrument ergonomics, restrained neo-brutalism, Lapis dark borders, and self-hosted IBM Plex."
+		href="/aurora/explanation/design-philosophy/"
+	/>
+</CardGrid>
 
-## How to reference Aurora in `AGENTS.md`
+## Reference Aurora in `AGENTS.md`
 
-Link each project's `AGENTS.md` file to this section so every agent follows the same UI rules:
+Link each Naughtian project's `AGENTS.md` file to Lapis Lazuli so every agent follows the same UI contract:
 
 ```markdown
 ## Web UI
 
-Follow Naughtian's Aurora System (Lapis Lazuli):
-https://<docs-domain>/aurora/references/lapis-lazuli/
+Follow Naughtian's Aurora System (Edition 1: Lapis Lazuli):
+- Reference: https://<docs-domain>/aurora/references/lapis-lazuli/
+- Adoption guide: https://<docs-domain>/aurora/how-to/adopt-lapis-lazuli/
 ```
-
-## Planned documentation
-
-As Aurora grows past **Lapis Lazuli**, new pages will use the standard Diátaxis layout:
-
-- **Reference:** full token sets, layout grids, accessibility checklists, and component states.
-- **How-to guides:** steps to adopt Aurora in new services, write `templ` views, and update vendored assets.
-- **Explanation:** design reasons behind the Nord, Carbon, and neo-brutalist system, plus architectural decision records.
