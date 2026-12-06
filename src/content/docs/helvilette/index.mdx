@@ -1,9 +1,20 @@
 ---
 title: Helvilette
 description: Declarative, pull-based GitOps continuous delivery for Ansible playbooks.
+head:
+  - tag: script
+    attrs:
+      type: module
+      src: /helvilette/helvilette-ascii.js
 ---
 
 import { Card, CardGrid, LinkCard, Badge } from '@astrojs/starlight/components';
+
+<div class="helvilette-banner" aria-hidden="true">
+	<helvilette-ascii>
+		<img src="/helvilette/helvilette-source.webp" alt="" width="1280" height="768" />
+	</helvilette-ascii>
+</div>
 
 <p>
 	<Badge text="Alpha" variant="caution" size="medium" />

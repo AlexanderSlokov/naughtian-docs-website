@@ -1,0 +1,74 @@
+---
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title naughtian-brand" aria-label="Naughtian Documentation Home">
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		width="24"
+		height="24"
+		viewBox="0 0 32 32"
+		class="naughtian-brand-mark"
+		aria-hidden="true"
+	>
+		<rect width="32" height="32" fill="#EEF1F5" />
+		<rect x="14.1" y="6.2" width="3.8" height="19.6" fill="#1A2130" />
+		<line x1="9.6" y1="11.2" x2="22.4" y2="21.8" stroke="#1A2130" stroke-width="3.8" stroke-linecap="butt" />
+	</svg>
+	<span class="naughtian-brand-wordmark">NAUGHTIAN</span>
+	<span class="naughtian-brand-divider" aria-hidden="true">/</span>
+	<span class="naughtian-brand-portal">DOCS</span>
+</a>
+
+<style>
+	.naughtian-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.625rem;
+		text-decoration: none;
+		color: var(--bar-text);
+		white-space: nowrap;
+		min-width: 0;
+	}
+
+	.naughtian-brand-mark {
+		display: block;
+		flex-shrink: 0;
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+
+	.naughtian-brand-wordmark {
+		font-family: var(--mono);
+		font-size: 0.9375rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: #EEF1F5;
+		line-height: 1;
+	}
+
+	.naughtian-brand-divider {
+		font-family: var(--mono);
+		font-size: 0.875rem;
+		color: #4C566A;
+		line-height: 1;
+	}
+
+	.naughtian-brand-portal {
+		font-family: var(--mono);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #7DB8CF;
+		line-height: 1;
+	}
+
+	@media (max-width: 30rem) {
+		.naughtian-brand-divider,
+		.naughtian-brand-portal {
+			display: none;
+		}
+	}
+</style>
