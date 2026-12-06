@@ -1,0 +1,407 @@
+---
+import ProjectIcon from './ProjectIcon.astro';
+
+const categories = [
+	{
+		index: '01',
+		title: 'Infrastructure & Delivery',
+		summary: 'Plan workload placement offline and reconcile Linux hosts without inbound SSH.',
+		products: [
+			{
+				name: 'Kuberina',
+				icon: 'kuberina' as const,
+				status: 'Alpha',
+				statusClass: 'caution',
+				runtime: 'Rust',
+				layer: 'Layer 4 · Scheduling',
+				href: '/kuberina/',
+				description:
+					'Offline pre-deployment scheduler for heterogeneous Kubernetes clusters. Produces a reviewable placement blueprint before workloads run.',
+				links: [
+					{ label: 'Overview', href: '/kuberina/' },
+					{ label: 'Tutorial', href: '/kuberina/tutorials/first-blueprint/' },
+					{ label: 'CLI Reference', href: '/kuberina/references/cli/' },
+					{ label: 'Paper', href: '/research/kuberina-stowage-scheduling/' },
+				],
+			},
+			{
+				name: 'Helvilette',
+				icon: 'helvilette' as const,
+				status: 'Alpha',
+				statusClass: 'caution',
+				runtime: 'Go',
+				layer: 'Layer 2 · Delivery',
+				href: '/helvilette/',
+				description:
+					'Pull-based GitOps continuous delivery for Ansible playbooks. Agents reconcile at the systemd layer so port 22 closes for good.',
+				links: [
+					{ label: 'Overview', href: '/helvilette/' },
+					{ label: 'Quickstart', href: '/helvilette/tutorials/quickstart/' },
+					{ label: 'Manifest Spec', href: '/helvilette/references/helvilette-yml/' },
+					{ label: 'Architecture', href: '/helvilette/explanation/architecture/' },
+				],
+			},
+		],
+	},
+	{
+		index: '02',
+		title: 'Security & Secrets',
+		summary: 'Keep request paths serving secrets from localhost when central roots of trust are unreachable.',
+		products: [
+			{
+				name: 'Kallisto',
+				icon: 'kallisto' as const,
+				status: 'Prototype',
+				statusClass: 'default',
+				runtime: 'Rust',
+				layer: 'Layer 3 · Secrets',
+				href: '/kallisto/',
+				description:
+					'Local, read-only secrets resolver that speaks the Vault KV-v2 API over one encrypted file on an S3-compatible bucket.',
+				links: [
+					{ label: 'Overview', href: '/kallisto/' },
+					{ label: 'Quickstart', href: '/kallisto/tutorials/quickstart/' },
+					{ label: 'Configuration', href: '/kallisto/references/configuration/' },
+					{ label: 'Status', href: '/kallisto/references/status/' },
+				],
+			},
+		],
+	},
+	{
+		index: '03',
+		title: 'Platform & Design Systems',
+		summary: 'Shared documentation workflows and interface standards across Naughtian repositories.',
+		products: [
+			{
+				name: 'Helvilette Mannaz',
+				icon: 'mannaz' as const,
+				status: 'Alpha',
+				statusClass: 'caution',
+				runtime: 'Go CLI',
+				layer: 'Documentation Sync',
+				href: '/helvilette-mannaz/',
+				description:
+					'Multi-repository documentation origin and replica tool. Keeps every project repository aligned with this portal.',
+				links: [
+					{ label: 'Overview', href: '/helvilette-mannaz/' },
+					{ label: 'Publish the Site', href: '/helvilette-mannaz/how-to/publish-the-site/' },
+					{ label: 'Run the Server', href: '/helvilette-mannaz/how-to/run-the-server/' },
+				],
+			},
+			{
+				name: 'Aurora',
+				icon: 'aurora' as const,
+				status: 'Experimental',
+				statusClass: 'note',
+				runtime: 'Design System',
+				layer: 'UI Standard',
+				href: '/aurora/',
+				description:
+					'Static Instrument interface standard for Naughtian web UIs. Combines Naughtian Night tokens, Carbon spacing, and IBM Plex typography.',
+				links: [
+					{ label: 'Overview', href: '/aurora/' },
+					{ label: 'Lapis Lazuli Spec', href: '/aurora/references/lapis-lazuli/' },
+					{ label: 'Adopt Guide', href: '/aurora/how-to/adopt-lapis-lazuli/' },
+				],
+			},
+		],
+	},
+];
+
+const stackLayers = [
+	{
+		layer: 'L4',
+		domain: 'Kubernetes Placement',
+		tool: 'Kuberina',
+		role: 'Solves pod placement offline before apply',
+		href: '/kuberina/',
+	},
+	{
+		layer: 'L3',
+		domain: 'Runtime Secrets',
+		tool: 'Kallisto',
+		role: 'Serves Vault KV-v2 reads on 127.0.0.1',
+		href: '/kallisto/',
+	},
+	{
+		layer: 'L2',
+		domain: 'Host Convergence',
+		tool: 'Helvilette',
+		role: 'Reconciles Ansible playbooks via systemd',
+		href: '/helvilette/',
+	},
+];
+
+const ecosystemGuides = [
+	{
+		code: 'ECO-01',
+		title: 'What is Naughtian?',
+		description: 'The architecture, design constraints, and audience behind the tool suite.',
+		href: '/ecosystem/overview/',
+	},
+	{
+		code: 'ECO-02',
+		title: 'The Day-2 Problem',
+		description: 'Why distributed quorum disqualifies a system from being the bottom of your stack.',
+		href: '/ecosystem/the-day-2-problem/',
+	},
+	{
+		code: 'ECO-03',
+		title: 'The Stack, Layer by Layer',
+		description: 'How Kuberina, Kallisto, and Helvilette compose with loose boundaries.',
+		href: '/ecosystem/stack/',
+	},
+];
+
+const researchPapers = [
+	{
+		tag: 'PAPER',
+		title: 'Kuberina: Maritime Stowage-Inspired Combinatorial Optimization',
+		description: 'Three-phase FFD/GA/CSP placement pipeline evaluated on a 620-node, 2,714-pod benchmark.',
+		href: '/research/kuberina-stowage-scheduling/',
+	},
+	{
+		tag: 'PAPER',
+		title: 'Operator Experience',
+		description: 'The cost of diagnosing an infrastructure system under pressure, treated as a measurable property.',
+		href: '/research/operator-experience/',
+	},
+	{
+		tag: 'PROPOSAL',
+		title: 'Kalena: Online Resource Reclamation',
+		description: 'Opportunistic co-scheduling on the slack capacity that Kuberina leaves behind.',
+		href: '/research/kalena/',
+	},
+	{
+		tag: 'TEMPLATE',
+		title: 'Whitepaper Template',
+		description: 'The structured interview framework used to write every public research paper at Naughtian.',
+		href: '/research/whitepaper-template/',
+	},
+];
+
+const promises = [
+	{
+		label: '01 · Auditable',
+		detail: 'Small enough for one operator to read and verify in a day.',
+	},
+	{
+		label: '02 · Inert at Rest',
+		detail: 'Zero fragile quorum to babysit; backup and restore stay plain files.',
+	},
+	{
+		label: '03 · Human-Decided',
+		detail: 'Every plan and reconciliation step stays observable and explicit.',
+	},
+	{
+		label: '04 · Zero Hostages',
+		detail: 'Remove any tool and your playbooks, manifests, and apps keep working.',
+	},
+];
+---
+
+<div class="portal-root">
+	<!-- 1. Hero Band: Brand Identity + Global Search + 4-Layer Stack Schematic -->
+	<section class="portal-hero" aria-labelledby="portal-hero-title">
+		<div class="portal-hero-main">
+			<div class="portal-eyebrow">
+				<ProjectIcon name="naughtian" size={20} class="portal-eyebrow-icon" />
+				<span>NAUGHTIAN DOCUMENTATION PORTAL</span>
+			</div>
+			<h1 id="portal-hero-title" class="portal-hero-title">In operators we trust.</h1>
+			<p class="portal-hero-lead">
+				Infrastructure tools for teams without a dedicated platform department. Each tool solves one
+				operational burden, audits in a day, and leaves your infrastructure intact when you remove it.
+			</p>
+
+			<div class="portal-hero-search-row">
+				<button type="button" class="portal-search-trigger" data-portal-search>
+					<span class="portal-search-label">Search products, references, and papers...</span>
+					<kbd class="portal-search-kbd">Ctrl K</kbd>
+				</button>
+			</div>
+
+			<div class="portal-hero-actions">
+				<a href="#products" class="portal-btn portal-btn-primary">Explore products</a>
+				<a href="/ecosystem/the-letter-from-naught/" class="portal-btn portal-btn-secondary">
+					Read the letter from Naught
+				</a>
+			</div>
+		</div>
+
+		<aside class="portal-stack-panel" aria-label="Naughtian architecture stack">
+			<div class="portal-stack-header">
+				<span class="portal-stack-kicker">SYSTEM ARCHITECTURE</span>
+				<a href="/ecosystem/stack/" class="portal-stack-more">Full stack map &rarr;</a>
+			</div>
+			<div class="portal-stack-list">
+				{stackLayers.map((item) => (
+					<a href={item.href} class="portal-stack-row">
+						<span class="portal-stack-layer">{item.layer}</span>
+						<div class="portal-stack-body">
+							<div class="portal-stack-row-top">
+								<strong>{item.tool}</strong>
+								<span class="portal-stack-domain">{item.domain}</span>
+							</div>
+							<span class="portal-stack-role">{item.role}</span>
+						</div>
+					</a>
+				))}
+			</div>
+		</aside>
+	</section>
+
+	<!-- 2. HashiCorp-Style Categorized Product Matrix -->
+	<section id="products" class="portal-section" aria-labelledby="products-heading">
+		<div class="portal-section-header">
+			<div>
+				<span class="portal-section-kicker">PRODUCTS</span>
+				<h2 id="products-heading" class="portal-section-title">Documentation by product</h2>
+			</div>
+			<p class="portal-section-desc">
+				Adopt one tool on its own or compose the full stack. Every project follows the Diátaxis
+				documentation structure.
+			</p>
+		</div>
+
+		<div class="portal-categories">
+			{categories.map((cat) => (
+				<div class="portal-category-group">
+					<div class="portal-category-bar">
+						<span class="portal-category-index">{cat.index}</span>
+						<h3 class="portal-category-title">{cat.title}</h3>
+						<span class="portal-category-summary">{cat.summary}</span>
+					</div>
+
+					<div class="portal-product-grid">
+						{cat.products.map((product) => (
+							<article class="portal-product-tile">
+								<div class="portal-tile-head">
+									<a href={product.href} class="portal-tile-identity">
+										<ProjectIcon name={product.icon} size={36} class="portal-tile-icon" />
+										<div>
+											<h4 class="portal-tile-name">{product.name}</h4>
+											<span class="portal-tile-layer">{product.layer}</span>
+										</div>
+									</a>
+									<div class="portal-tile-badges">
+										<span class={`sl-badge ${product.statusClass}`}>{product.status}</span>
+										<span class="portal-runtime-tag">{product.runtime}</span>
+									</div>
+								</div>
+
+								<p class="portal-tile-desc">{product.description}</p>
+
+								<nav class="portal-tile-links" aria-label={`${product.name} quick links`}>
+									{product.links.map((link) => (
+										<a href={link.href} class="portal-tile-link">
+											{link.label}
+										</a>
+									))}
+								</nav>
+							</article>
+						))}
+					</div>
+				</div>
+			))}
+		</div>
+
+		<div class="portal-roadmap-bar">
+			<div class="portal-roadmap-left">
+				<span class="portal-roadmap-tag">PLANNED</span>
+				<span>
+					<strong>Kalena</strong> (reclamation), <strong>Kaeliir</strong>, and{' '}
+					<strong>Ginnungagap</strong> are in active design.
+				</span>
+			</div>
+			<div class="portal-roadmap-links">
+				<a href="/ecosystem/roadmap/">Roadmap &rarr;</a>
+				<a href="/ecosystem/naming/">Names &amp; mythology &rarr;</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- 3. Ecosystem & Architecture Quick Paths -->
+	<section class="portal-section" aria-labelledby="ecosystem-heading">
+		<div class="portal-section-header">
+			<div>
+				<span class="portal-section-kicker">ECOSYSTEM</span>
+				<h2 id="ecosystem-heading" class="portal-section-title">Start with the architecture</h2>
+			</div>
+			<p class="portal-section-desc">
+				Understand the operational model and boundaries before you deploy a single binary.
+			</p>
+		</div>
+
+		<div class="portal-guide-grid">
+			{ecosystemGuides.map((guide) => (
+				<a href={guide.href} class="portal-guide-tile">
+					<span class="portal-guide-code">{guide.code}</span>
+					<h3 class="portal-guide-title">{guide.title}</h3>
+					<p class="portal-guide-desc">{guide.description}</p>
+					<span class="portal-guide-cta">Read guide &rarr;</span>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<!-- 4. Research & Whitepapers -->
+	<section class="portal-section" aria-labelledby="research-heading">
+		<div class="portal-section-header">
+			<div>
+				<span class="portal-section-kicker">RESEARCH</span>
+				<h2 id="research-heading" class="portal-section-title">Public papers &amp; proposals</h2>
+			</div>
+			<p class="portal-section-desc">
+				Every architecture is argued in public with mathematics, benchmarks, and stated limits.
+				<a href="/research/" class="portal-inline-link">Browse all research &rarr;</a>
+			</p>
+		</div>
+
+		<div class="portal-research-grid">
+			{researchPapers.map((paper) => (
+				<a href={paper.href} class="portal-research-tile">
+					<span class="portal-research-tag">{paper.tag}</span>
+					<h3 class="portal-research-title">{paper.title}</h3>
+					<p class="portal-research-desc">{paper.description}</p>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<!-- 5. Condensed Manifesto Callout -->
+	<section class="portal-manifesto" aria-labelledby="manifesto-heading">
+		<div class="portal-manifesto-top">
+			<div>
+				<span class="portal-manifesto-kicker">MANIFESTO</span>
+				<h2 id="manifesto-heading" class="portal-manifesto-title">The letter from Naught</h2>
+				<p class="portal-manifesto-desc">
+					Minimalism over pragmatism, inert software at rest, and zero hostage infrastructure.
+				</p>
+			</div>
+			<a href="/ecosystem/the-letter-from-naught/" class="portal-btn portal-btn-primary">
+				Read the full letter
+			</a>
+		</div>
+
+		<div class="portal-promises-grid">
+			{promises.map((item) => (
+				<div class="portal-promise-cell">
+					<div class="portal-promise-label">{item.label}</div>
+					<p class="portal-promise-detail">{item.detail}</p>
+				</div>
+			))}
+		</div>
+	</section>
+</div>
+
+<script>
+	document.querySelectorAll('[data-portal-search]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const trigger = document.querySelector('site-search button[data-open-modal]');
+			if (trigger instanceof HTMLElement) {
+				trigger.click();
+			}
+		});
+	});
+</script>

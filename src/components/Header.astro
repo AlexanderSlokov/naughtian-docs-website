@@ -1,0 +1,158 @@
+---
+import config from 'virtual:starlight/user-config';
+
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const shouldRenderSearch =
+	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+
+const pathname = Astro.url.pathname;
+const isProductRoute =
+	pathname.startsWith('/kuberina') ||
+	pathname.startsWith('/helvilette') ||
+	pathname.startsWith('/kallisto') ||
+	pathname.startsWith('/aurora') ||
+	pathname.startsWith('/vi/aurora');
+const isStackRoute = pathname.startsWith('/ecosystem/stack');
+const isEcosystemRoute =
+	(pathname.startsWith('/ecosystem') || pathname.startsWith('/vi/ecosystem')) && !isStackRoute;
+const isResearchRoute = pathname.startsWith('/research') || pathname.startsWith('/vi/research');
+
+const navItems = [
+	{ label: 'Products', href: '/#products', active: isProductRoute },
+	{ label: 'Ecosystem', href: '/ecosystem/overview/', active: isEcosystemRoute },
+	{ label: 'Stack', href: '/ecosystem/stack/', active: isStackRoute },
+	{ label: 'Research', href: '/research/', active: isResearchRoute },
+];
+---
+
+<div class="header naughtian-header">
+	<div class="naughtian-header-left">
+		<div class="title-wrapper sl-flex">
+			<SiteTitle />
+		</div>
+		<nav class="naughtian-top-nav print:hidden" aria-label="Portal sections">
+			{navItems.map((item) => (
+				<a
+					href={item.href}
+					class:list={['naughtian-nav-link', { 'is-active': item.active }]}
+					aria-current={item.active ? 'page' : undefined}
+				>
+					{item.label}
+				</a>
+			))}
+		</nav>
+	</div>
+
+	<div class="naughtian-header-search sl-flex print:hidden">
+		{shouldRenderSearch && <Search />}
+	</div>
+
+	<div class="sl-hidden md:sl-flex print:hidden right-group">
+		<div class="sl-flex social-icons">
+			<SocialIcons />
+		</div>
+		<ThemeSelect />
+		<LanguageSelect />
+	</div>
+</div>
+
+<style>
+	@layer starlight.core {
+		.naughtian-header {
+			display: flex;
+			gap: var(--sl-nav-gap);
+			justify-content: space-between;
+			align-items: center;
+			height: 100%;
+		}
+
+		.naughtian-header-left {
+			display: flex;
+			align-items: center;
+			gap: 1.5rem;
+			min-width: 0;
+			height: 100%;
+		}
+
+		.title-wrapper {
+			overflow: clip;
+			padding: 0.25rem;
+			margin: -0.25rem;
+			min-width: 0;
+			flex-shrink: 0;
+		}
+
+		.naughtian-top-nav {
+			display: none;
+			align-items: stretch;
+			gap: 0.25rem;
+			height: 100%;
+			border-inline-start: 1px solid #2b3445;
+			padding-inline-start: 1rem;
+		}
+
+		@media (min-width: 64rem) {
+			.naughtian-top-nav {
+				display: flex;
+			}
+		}
+
+		.naughtian-nav-link {
+			display: inline-flex;
+			align-items: center;
+			padding-inline: 0.625rem;
+			font-family: var(--mono);
+			font-size: 0.75rem;
+			font-weight: 600;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			text-decoration: none;
+			color: #a8b3c5 !important;
+			border-bottom: 3px solid transparent;
+			margin-bottom: -3px;
+			white-space: nowrap;
+		}
+
+		.naughtian-nav-link:hover {
+			color: #eef1f5 !important;
+			background-color: rgba(238, 241, 245, 0.06);
+		}
+
+		.naughtian-nav-link.is-active {
+			color: #eef1f5 !important;
+			border-bottom-color: #7db8cf;
+			background-color: rgba(125, 184, 207, 0.08);
+		}
+
+		.naughtian-header-search {
+			flex: 1 1 auto;
+			justify-content: flex-end;
+			min-width: 0;
+		}
+
+		@media (min-width: 50rem) {
+			.naughtian-header-search {
+				max-width: 20rem;
+				margin-inline-start: auto;
+			}
+		}
+
+		.right-group,
+		.social-icons {
+			gap: 1rem;
+			align-items: center;
+			flex-shrink: 0;
+		}
+
+		.social-icons::after {
+			content: '';
+			height: 1.5rem;
+			border-inline-end: 1px solid #2b3445;
+		}
+	}
+</style>

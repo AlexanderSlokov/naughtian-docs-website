@@ -78,6 +78,10 @@ export default defineConfig({
 			title: 'Naughtian',
 			description:
 				'An ecosystem of infrastructure tools for the 80% who never got a Kubernetes control plane: offline scheduling, pull-based delivery, and secret caching.',
+			components: {
+				SiteTitle: './src/components/SiteTitle.astro',
+				Header: './src/components/Header.astro',
+			},
 			locales: {
 				root: {
 					label: 'English',
